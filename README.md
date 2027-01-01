@@ -45,26 +45,26 @@ Physical units, used only for the force axes and the base-pair axis: a = 1.25 nm
 
 **`dwlc\\\_core.py`** holds the routines that every other script imports:
 
-* **Single-joint density:** `make\\\_P` returns the normalised P(γ) together with its harmonic and kinked parts.
-* **Single-joint statistics:** `z\\\_gamma`, `cos\\\_n` and `lp\\\_over\\\_a`.
-* **Matched models:** `matched\\\_alpha` solves for the core stiffness that gives l\_p = 40a.
-* **Real-space propagator:** the `Propagator` class propagates the joint position–tangent density. It uses a circulant angular convolution and a bilinear, mass-conserving shift on a grid of spacing h with n\_θ angular bins. It has an origin-cell estimator and a disk estimator.
+* **Single-joint density:** `make_P` returns the normalised P(γ) together with its harmonic and kinked parts.
+* **Single-joint statistics:** `z_gamma`, `cos_n` and `lp_over_a`.
+* **Matched models:** `matched_alpha` solves for the core stiffness that gives l_p = 40a.
+* **Real-space propagator:** the `Propagator` class propagates the joint position–tangent density. It uses a circulant angular convolution and a bilinear, mass-conserving shift on a grid of spacing h with n_θ angular bins. It has an origin-cell estimator and a disk estimator.
 * **Closure densities:**
 
-  * `closure` gives J\_bond, J\_free and the disk-averaged J for all N in one propagation.
-  * `closure\\\_by\\\_defects` gives the defect-resolved closure J\_m with the closing joint resolved (Eq. 16).
+  * `closure` gives J_bond, J_free and the disk-averaged J for all N in one propagation.
+  * `closure_by_defects` gives the defect-resolved closure J_m with the closing joint resolved (Eq. 16).
   * `extrapolate` applies the O(h²) Richardson step.
 * **Transfer matrices:**
 
-  * `force\\\_extension` gives ⟨R\_x⟩/L and p\_k(f).
-  * `quenched\\\_extension` handles quenched defects using random transfer products.
-  * `y2\\\_linear` evaluates Eq. (14).
-  * `bending\\\_tip` gives the tip deflection of a grafted chain.
+  * `force_extension` gives ⟨R_x⟩/L and p_k(f).
+  * `quenched_extension` handles quenched defects using random transfer products.
+  * `y2_linear` evaluates Eq. (14).
+  * `bending_tip` gives the tip deflection of a grafted chain.
 * **Monte Carlo:**
 
-  * `direct\\\_mc` samples directly.
-  * `is\\\_mc\\\_harmonic` does importance sampling around clockwise and anticlockwise rings.
-  * `closed\\\_configs`, `closed\\\_configs\\\_harmonic\\\_is` and `min\\\_separation` are used for the excluded-volume test.
+  * `direct_mc` samples directly.
+  * `is_mc_harmonic` does importance sampling around clockwise and anticlockwise rings.
+  * `closed_configs`, `closed_configs_harmonic_is` and `min_separation` are used for the excluded-volume test.
 * **Plotting style:** shared helpers for the figures.
 
 ### Figures
@@ -72,35 +72,35 @@ Physical units, used only for the force axes and the base-pair axis: a = 1.25 nm
 |script|output file|figure|content|time|
 |-|-|-|-|-|
 |`figure1.py`|fig1.pdf|Fig. 1|(a) schematic of the two routes to a short loop; (b) P(γ) of the three models|seconds|
-|`figure2.py`|fig2.pdf|Fig. 2|(a) error against the exact freely-jointed closure density, Eq. (11), at h = a/2, a/4, a/8; (b) grid convergence of J(N=25); (c) tangent correlation|\~5 min|
-|`figure3.py`|fig5.pdf|Fig. 3|(a) force–extension curves with the deviation inset; (b) kink fraction p\_k(f) under tension|\~2 min|
-|`figure4.py`|fig3.pdf|Fig. 4|(a) J\_bond(N) for N = 8–70; (b) enhancement under bond-weighted and free-end closure, with the long-chain limits of Eq. (15)|\~10 min|
-|`figure5.py`|fig6.pdf|Fig. 5|(a,b) share of J\_bond by number of kinked joints for K1 and K2; (c) l\_p-matched scan of the enhancement at N = 25 for α\_k = 0.05, 0.4, 1, 2|\~10 min|
-|`figure6.py`|fig4.pdf|Fig. 6|(a) loop free energy −ln(Ja²) against 1/N; (b) enhancement for ε\_k = 5–8 at α = 20|\~3 min|
+|`figure2.py`|fig2.pdf|Fig. 2|(a) error against the exact freely-jointed closure density, Eq. (11), at h = a/2, a/4, a/8; (b) grid convergence of J(N=25); (c) tangent correlation|~5 min|
+|`figure3.py`|fig5.pdf|Fig. 3|(a) force–extension curves with the deviation inset; (b) kink fraction p_k(f) under tension|~2 min|
+|`figure4.py`|fig3.pdf|Fig. 4|(a) J_bond(N) for N = 8–70; (b) enhancement under bond-weighted and free-end closure, with the long-chain limits of Eq. (15)|~10 min|
+|`figure5.py`|fig6.pdf|Fig. 5|(a,b) share of J_bond by number of kinked joints for K1 and K2; (c) l_p-matched scan of the enhancement at N = 25 for α_k = 0.05, 0.4, 1, 2|~10 min|
+|`figure6.py`|fig4.pdf|Fig. 6|(a) loop free energy −ln(Ja²) against 1/N; (b) enhancement for ε_k = 5–8 at α = 20|~3 min|
 
 The output file names are the ones included by the LaTeX source.
 
-* **Shared data:** `figure4.py` computes the cyclization curves once and stores them in `cyclization\\\_data.json`, and `figure6.py` reuses that file. Delete it to recompute.
-* **Redrawing Fig. 5:** `figure5.py` stores its data in `figure5\\\_data.json`, and `python figure5.py --replot` redraws the figure without recomputing.
+* **Shared data:** `figure4.py` computes the cyclization curves once and stores them in `cyclization_data.json`, and `figure6.py` reuses that file. Delete it to recompute.
+* **Redrawing Fig. 5:** `figure5.py` stores its data in `figure5_data.json`, and `python figure5.py --replot` redraws the figure without recomputing.
 
 ### Tables
 
 |script|table|content|time|
 |-|-|-|-|
-|`table1\\\_monte\\\_carlo.py`|Table 1|Monte Carlo against the propagator at N = 25 and matched r\_c: direct sampling for K1 and K2, importance sampling for the harmonic chain|\~20 min|
-|`convergence\\\_tables.py --table 2`|Table 2|combined spatial and angular convergence (h = a/4…a/16, n\_θ = 48, 96, 192)|\~30 min, 3 GB|
-|`convergence\\\_tables.py --table 3`|Table 3|N = 25: dependence on h, n\_θ, box size and capture radius r\_c; h → 0 extrapolation; enhancements at r\_c = 2a|\~10 min|
-|`convergence\\\_tables.py --table 4`|Table 4|grid convergence at N = 15 and N = 50|\~10 min|
-|`table5\\\_excluded\\\_volume.py`|Table 5|excluded-volume test at N = 25 (k ≥ 5 and k ≥ 3, d = 0, 0.5a, a, 1.6a)|\~30 min|
+|`table1_monte_carlo.py`|Table 1|Monte Carlo against the propagator at N = 25 and matched r_c: direct sampling for K1 and K2, importance sampling for the harmonic chain|\~20 min|
+|`convergence_tables.py --table 2`|Table 2|combined spatial and angular convergence (h = a/4…a/16, n_θ = 48, 96, 192)|~30 min, 3 GB|
+|`convergence_tables.py --table 3`|Table 3|N = 25: dependence on h, n\_θ, box size and capture radius r_c; h → 0 extrapolation; enhancements at r_c = 2a|~10 min|
+|`convergence_tables.py --table 4`|Table 4|grid convergence at N = 15 and N = 50|\~10 min|
+|`table5_excluded_volume.py`|Table 5|excluded-volume test at N = 25 (k ≥ 5 and k ≥ 3, d = 0, 0.5a, a, 1.6a)|\~30 min|
 
 Options:
 
-* `table1\\\_monte\\\_carlo.py --ladder` adds the direct-sampling check for the harmonic chain at α = 2, 5, 10.
-* `--samples-scale x` scales the Monte Carlo sample counts in `table1\\\_monte\\\_carlo.py` and `table5\\\_excluded\\\_volume.py`; for example, 0.01 gives a quick test.
+* `table1_monte\\\_carlo.py --ladder` adds the direct-sampling check for the harmonic chain at α = 2, 5, 10.
+* `--samples-scale x` scales the Monte Carlo sample counts in `table1_monte_carlo.py` and `table5_excluded_volume.py`; for example, 0.01 gives a quick test.
 
 ### Numbers in the text
 
-**`text\\\_numbers.py`** prints the numbers quoted in the text that appear in no figure or table. Pick the sections you want (`python text\\\_numbers.py models bending`), or give no argument to run them all.
+**`text\\\_numbers.py`** prints the numbers quoted in the text that appear in no figure or table. Pick the sections you want (`python text_numbers.py models bending`), or give no argument to run them all.
 
 |section|numbers|time|
 |-|-|-|
