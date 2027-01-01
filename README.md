@@ -4,7 +4,7 @@ Benaoumeur Bakhti, Mustapha Stambouli University of Mascara, Algeria
 
 This Python code produces every figure and table of the paper, along with the other numbers quoted in the text. It covers a two-dimensional discrete wormlike chain (DWLC) with a two-state kinkable bending potential:
 
-P(γ) ∝ exp(−αγ²/2) + exp(−ε\_k) exp(−α\_k γ²/2)
+P(γ) ∝ exp(−αγ²/2) + exp(−ε_k) exp(−α_k γ²/2)
 
 ## Requirements
 
@@ -31,19 +31,19 @@ Each script writes its PDF or prints its numbers in that same folder.
 
 All lengths are in units of the segment length a.
 
-|model|α|ε\_k|α\_k|p\_k|l\_p/a|
+|model|α|ε_k|α_k|p_k|l_p/a|
 |-|-|-|-|-|-|
 |harmonic|20|–|–|0|40.0|
 |K1|20|6|0.4|1.643 %|27.93|
-|K2 (l\_p-matched)|29.4266|6.5|0.4|1.214 %|40.00|
+|K2 (l_p-matched)|29.4266|6.5|0.4|1.214 %|40.00|
 
-Physical units, used only for the force axes and the base-pair axis: a = 1.25 nm ≈ 3.7 bp, k\_BT = 4.11 pN nm (298 K).
+Physical units, used only for the force axes and the base-pair axis: a = 1.25 nm ≈ 3.7 bp, k_BT = 4.11 pN nm (298 K).
 
 ## Programs
 
 ### Library
 
-**`dwlc\\\_core.py`** holds the routines that every other script imports:
+**`dwlc_core.py`** holds the routines that every other script imports:
 
 * **Single-joint density:** `make_P` returns the normalised P(γ) together with its harmonic and kinked parts.
 * **Single-joint statistics:** `z_gamma`, `cos_n` and `lp_over_a`.
@@ -89,33 +89,33 @@ The output file names are the ones included by the LaTeX source.
 |-|-|-|-|
 |`table1_monte_carlo.py`|Table 1|Monte Carlo against the propagator at N = 25 and matched r_c: direct sampling for K1 and K2, importance sampling for the harmonic chain|\~20 min|
 |`convergence_tables.py --table 2`|Table 2|combined spatial and angular convergence (h = a/4…a/16, n_θ = 48, 96, 192)|~30 min, 3 GB|
-|`convergence_tables.py --table 3`|Table 3|N = 25: dependence on h, n\_θ, box size and capture radius r_c; h → 0 extrapolation; enhancements at r_c = 2a|~10 min|
-|`convergence_tables.py --table 4`|Table 4|grid convergence at N = 15 and N = 50|\~10 min|
-|`table5_excluded_volume.py`|Table 5|excluded-volume test at N = 25 (k ≥ 5 and k ≥ 3, d = 0, 0.5a, a, 1.6a)|\~30 min|
+|`convergence_tables.py --table 3`|Table 3|N = 25: dependence on h, n_θ, box size and capture radius r_c; h → 0 extrapolation; enhancements at r_c = 2a|~10 min|
+|`convergence_tables.py --table 4`|Table 4|grid convergence at N = 15 and N = 50|~10 min|
+|`table5_excluded_volume.py`|Table 5|excluded-volume test at N = 25 (k ≥ 5 and k ≥ 3, d = 0, 0.5a, a, 1.6a)|~30 min|
 
 Options:
 
-* `table1_monte\\\_carlo.py --ladder` adds the direct-sampling check for the harmonic chain at α = 2, 5, 10.
+* `table1_monte_carlo.py --ladder` adds the direct-sampling check for the harmonic chain at α = 2, 5, 10.
 * `--samples-scale x` scales the Monte Carlo sample counts in `table1_monte_carlo.py` and `table5_excluded_volume.py`; for example, 0.01 gives a quick test.
 
 ### Numbers in the text
 
-**`text\\\_numbers.py`** prints the numbers quoted in the text that appear in no figure or table. Pick the sections you want (`python text_numbers.py models bending`), or give no argument to run them all.
+**`text_numbers.py`** prints the numbers quoted in the text that appear in no figure or table. Pick the sections you want (`python text_numbers.py models bending`), or give no argument to run them all.
 
 |section|numbers|time|
 |-|-|-|
-|`models`|p\_k, l\_p, ⟨cos γ⟩, c₂, z\_γ ratios, long-chain limits (Eq. 15), N\* (Eq. 17)|seconds|
+|`models`|p_k, l_p, ⟨cos γ⟩, c₂, z_γ ratios, long-chain limits (Eq. 15), N\* (Eq. 17)|seconds|
 |`r2`|⟨R²⟩ from the propagator against Eq. (6)|\~2 min|
-|`closure`|J\_bond versus J\_free enhancements at N = 25|\~2 min|
-|`defects`|defect shares, mean number of defects and kinked closing joint at N = 25 (h = a/8)|\~5 min|
-|`evenodd`|enhancements at N = 24, 25, 26|\~5 min|
-|`seglength`|segment-length test with a′ = a/2|\~15 min|
-|`bending`|⟨y²⟩ of a grafted chain (Eq. 14) and tip deflection at 0.1, 1, 5 pN|\~1 min|
-|`quenched`|quenched versus annealed force–extension|\~15 min|
+|`closure`|J_bond versus J_free enhancements at N = 25|~2 min|
+|`defects`|defect shares, mean number of defects and kinked closing joint at N = 25 (h = a/8)|~5 min|
+|`evenodd`|enhancements at N = 24, 25, 26|~5 min|
+|`seglength`|segment-length test with a′ = a/2|~15 min|
+|`bending`|⟨y²⟩ of a grafted chain (Eq. 14) and tip deflection at 0.1, 1, 5 pN|~1 min|
+|`quenched`|quenched versus annealed force–extension|~15 min|
 
 ## Notes on reproducibility
 
-* **Propagator settings:** unless a script says otherwise, it uses n\_θ = 48 angular bins, box half-width (N + 1)a and the origin-cell estimator. Quoted N = 25 values are the h → 0 extrapolations from h = a/8 and a/16.
+* **Propagator settings:** unless a script says otherwise, it uses n_θ = 48 angular bins, box half-width (N + 1)a and the origin-cell estimator. Quoted N = 25 values are the h → 0 extrapolations from h = a/8 and a/16.
 * **Monte Carlo seeds:** the Monte Carlo routines use fixed seeds. Results with other seeds or sample counts agree within the quoted standard errors.
 * **Agreement with the paper:**
 
